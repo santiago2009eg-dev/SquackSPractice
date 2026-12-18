@@ -1,0 +1,63 @@
+# ============================================================
+#  SquackSPractice - configuración general
+# ============================================================
+match:
+  countdown: 5               # segundos de cuenta regresiva dentro de las jaulas
+  end-delay: 5               # segundos antes de volver al lobby tras terminar
+  default-max-seconds: 600   # duración máxima por defecto (0 = sin límite)
+  void-offset: 30            # eliminado si cae este nº de bloques bajo el spawn
+  build-height: 12           # altura máxima de construcción sobre el spawn
+  arena-radius: 60           # radio en el que se registran bloques/entidades de una partida
+  cleanup-radius: 40         # radio desde el centro de la arena donde se limpian objetos sueltos al terminar
+  override-protection: true  # en combate se ignora la protección de otros plugins (WorldGuard, etc.)
+  web-seconds: 10            # las telarañas colocadas desaparecen solas tras estos segundos
+  cage:
+    radius: 1                # 1 = jaula 3x3, 2 = jaula 5x5
+    height: 3                # altura de las paredes de la jaula (2-5)
+  allowed-commands:          # comandos permitidos dentro de una partida
+    - practice
+    - prac
+    - msg
+    - tell
+queue:
+  tick-interval-ticks: 10
+  bot-after-seconds: 60      # sin rival tras este tiempo, empieza solo contra SquackBot (0 = nunca)
+  skill-matching: true       # emparejar por nivel (puntos)
+  rank-range: 150            # diferencia de puntos permitida al inicio
+  rank-range-expand: 50      # se amplía este valor cada 10 s de espera
+party:
+  max-members: 8
+  invite-expire-seconds: 60
+bots:
+  provider: auto          # auto (recomendado) | mannequin | citizens | mob
+  squackbot-level: 3         # nivel del bot "promedio" (1-5)
+  use-skins: true            # los bots usan skin (la definida en bots.yml)
+  allow-mob-fallback: false  # true = si no hay motor de jugador, usa un zombi (NO recomendado)
+  default-skins: true        # usa los personajes por defecto (Steve, Alex...). Si se ven rosa/negro, pon false
+  squackbot-skin: steve      # skin de SquackBot
+  heal-amount: 6.0           # vida que recupera un bot al usar una poción de curación
+stats:
+  enabled: true              # false = no se guardan estadísticas ni recompensas
+  history-size: 15
+chat:
+  format: true               # prefijo de rango y título en el chat
+ranking:
+  season-days: 30            # duración de la temporada (0 = sin fin)
+  soft-reset-factor: 0.5     # los puntos se multiplican por esto al cambiar de temporada
+  ranks:
+    - { name: Rookie,   min: 0,    color: gray }
+    - { name: Bronze,   min: 100,  color: "#cd7f32" }
+    - { name: Silver,   min: 300,  color: white }
+    - { name: Gold,     min: 600,  color: gold }
+    - { name: Diamond,  min: 1000, color: aqua }
+    - { name: Master,   min: 1500, color: light_purple }
+    - { name: Champion, min: 2100, color: red }
+    - { name: Legend,   min: 2800, color: dark_red }
+sounds:                      # nombres de sonido de Minecraft (vacío = sin sonido)
+  countdown: block.note_block.pling
+  fight: entity.ender_dragon.growl
+  victory: entity.player.levelup
+# El lobby se define con /practice setlobby (se guarda en lobby.yml)
+
+hotbar:
+  enabled: true              # ítems del menú en la barra inferior (solo en el mundo del lobby)

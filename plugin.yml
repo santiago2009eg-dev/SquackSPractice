@@ -1,0 +1,30 @@
+name: SquackSPractice
+version: '1.3.0'
+main: com.squacks.practice.SquackSPractice
+api-version: '1.21'
+author: SquackS Studio
+description: Sistema avanzado de Practice PvP con bots inteligentes
+softdepend: [Citizens]
+commands:
+  practice:
+    description: Comando principal de SquackSPractice
+    aliases: [prac]
+    usage: /practice help
+permissions:
+  squackspractice.play:
+    description: Jugar, usar la cola, bots, parties, menús y estadísticas
+    default: true
+  squackspractice.spectate:
+    description: Espectar partidas
+    default: true
+  squackspractice.mod:
+    description: Herramientas de moderación (terminar partidas, ver logs)
+    default: op
+  squackspractice.admin:
+    description: Administración (arenas, lobby, modalidades, temporadas, reload)
+    default: op
+    children:
+      squackspractice.mod: true
+  squackspractice.bypass:
+    description: Usar cualquier comando dentro de una partida
+    default: op

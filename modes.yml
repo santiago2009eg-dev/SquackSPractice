@@ -1,0 +1,346 @@
+# ============================================================
+#  Modalidades de SquackSPractice. Cada una tiene sus reglas, configuración e inventario.
+#  Kit: el azar se genera UNA vez por partida y todos reciben el mismo kit (justo).
+#    armor.tiers  : pesos relativos (LEATHER, GOLDEN, CHAINMAIL, IRON, DIAMOND, NETHERITE)
+#    armor.protection {min,max} : nivel de Protección aplicado a todo el set
+#    items  : hotbar en orden fijo | random : cada objeto con "chance" (0-1) | fill : rellena el inventario
+#    item   : material, amount | min/max, enchants {NOMBRE: nivel}, potion (p.ej. strong_healing), durability-percent
+#  Reglas: build, natural-regen, hunger, no-damage, no-hit-delay, win-hits, void-offset, max-seconds, team-size
+# ============================================================
+modes:
+  classic:
+    display: "Classic PvP"
+    icon: DIAMOND_SWORD
+    description: ["Combate clásico con equipamiento aleatorio.", "Espada, manzanas doradas y comida."]
+    kit:
+      armor:
+        tiers: { IRON: 40, DIAMOND: 60 }
+        protection: { min: 0, max: 2 }
+      items:
+        - { material: DIAMOND_SWORD, enchants: { SHARPNESS: 1 } }
+        - { material: GOLDEN_APPLE, amount: 6 }
+        - { material: COOKED_BEEF, amount: 16 }
+      random:
+        - { material: FISHING_ROD, chance: 0.5 }
+        - { material: ENDER_PEARL, min: 1, max: 3, chance: 0.3 }
+        - { material: COBWEB, min: 3, max: 6, chance: 0.3 }
+  nodebuff:
+    display: "NoDebuff"
+    icon: SPLASH_POTION
+    hunger: false
+    description: ["Armadura de diamante, perlas y pociones", "de curación para rellenar la vida."]
+    kit:
+      armor:
+        tiers: { DIAMOND: 100 }
+        protection: { min: 1, max: 2 }
+      items:
+        - { material: DIAMOND_SWORD, enchants: { SHARPNESS: 1 } }
+        - { material: ENDER_PEARL, amount: 16 }
+        - { material: SPLASH_POTION, potion: swiftness, amount: 1 }
+      fill: { material: SPLASH_POTION, potion: strong_healing }
+  pot:
+    display: "Pot PvP"
+    icon: POTION
+    hunger: false
+    description: ["Pociones de fuerza, velocidad y curación.", "Gestiona bien tus pociones."]
+    kit:
+      armor:
+        tiers: { DIAMOND: 100 }
+        protection: { min: 0, max: 2 }
+      items:
+        - { material: DIAMOND_SWORD }
+        - { material: ENDER_PEARL, amount: 8 }
+        - { material: GOLDEN_APPLE, amount: 4 }
+        - { material: SPLASH_POTION, potion: strength, amount: 1 }
+        - { material: SPLASH_POTION, potion: swiftness, amount: 1 }
+        - { material: SPLASH_POTION, potion: fire_resistance, amount: 1 }
+      fill: { material: SPLASH_POTION, potion: strong_healing }
+  sword:
+    display: "Sword PvP"
+    icon: IRON_SWORD
+    description: ["Duelo de espadas con armadura aleatoria."]
+    kit:
+      armor:
+        tiers: { CHAINMAIL: 30, IRON: 50, DIAMOND: 20 }
+        protection: { min: 0, max: 1 }
+      items:
+        - { material: IRON_SWORD }
+        - { material: COOKED_BEEF, amount: 16 }
+  axe:
+    display: "Axe PvP"
+    icon: DIAMOND_AXE
+    description: ["Hachas de daño alto y recarga lenta.", "Usa el escudo para defenderte."]
+    kit:
+      armor:
+        tiers: { IRON: 50, DIAMOND: 50 }
+        protection: { min: 0, max: 1 }
+      items:
+        - { material: DIAMOND_AXE }
+        - { material: COOKED_BEEF, amount: 16 }
+        - { material: SHIELD }
+  uhc:
+    display: "UHC"
+    icon: GOLDEN_APPLE
+    natural-regen: false
+    description: ["Sin regeneración natural.", "Cura solo con manzanas doradas."]
+    kit:
+      armor:
+        tiers: { IRON: 50, DIAMOND: 50 }
+        protection: { min: 0, max: 1 }
+      items:
+        - { material: DIAMOND_SWORD }
+        - { material: BOW }
+        - { material: ARROW, amount: 24 }
+        - { material: GOLDEN_APPLE, amount: 4 }
+        - { material: COOKED_BEEF, amount: 16 }
+        - { material: WATER_BUCKET }
+  builduhc:
+    display: "BuildUHC"
+    icon: COBBLESTONE
+    build: true
+    natural-regen: false
+    description: ["UHC con bloques, agua y lava.", "Solo puedes romper lo que coloques."]
+    kit:
+      armor:
+        tiers: { IRON: 60, DIAMOND: 40 }
+        protection: { min: 0, max: 1 }
+      items:
+        - { material: DIAMOND_SWORD }
+        - { material: FISHING_ROD }
+        - { material: BOW }
+        - { material: ARROW, amount: 32 }
+        - { material: GOLDEN_APPLE, amount: 5 }
+        - { material: COOKED_BEEF, amount: 16 }
+        - { material: WATER_BUCKET }
+        - { material: LAVA_BUCKET }
+        - { material: COBBLESTONE, amount: 64 }
+        - { material: COBBLESTONE, amount: 64 }
+      random:
+        - { material: COBWEB, min: 2, max: 5, chance: 0.4 }
+        - { material: TNT, min: 1, max: 3, chance: 0.15 }
+  crystal:
+    display: "Crystal PvP"
+    icon: END_CRYSTAL
+    build: true
+    build-height: 6
+    description: ["Cristales del End y obsidiana.", "Tótem, perlas y telarañas. Equipo de netherita."]
+    kit:
+      armor:
+        tiers: { NETHERITE: 100 }
+        protection: { min: 2, max: 4 }
+      offhand: { material: TOTEM_OF_UNDYING }
+      items:
+        - { material: NETHERITE_SWORD, enchants: { SHARPNESS: 3 } }
+        - { material: END_CRYSTAL, amount: 64 }
+        - { material: OBSIDIAN, amount: 64 }
+        - { material: ENCHANTED_GOLDEN_APPLE, amount: 4 }
+        - { material: ENDER_PEARL, amount: 8 }
+        - { material: COBWEB, amount: 6 }
+        - { material: TOTEM_OF_UNDYING }
+        - { material: TOTEM_OF_UNDYING }
+  boxing:
+    display: "Boxing"
+    icon: LEATHER_CHESTPLATE
+    no-damage: true
+    win-hits: 100
+    hunger: false
+    description: ["Gana el primero en conectar 100 golpes.", "Sin daño real, solo knockback."]
+    kit:
+      armor:
+        tiers: { LEATHER: 100 }
+      items: []
+  sumo:
+    display: "Sumo"
+    icon: LEAD
+    no-damage: true
+    hunger: false
+    void-offset: 4
+    max-seconds: 180
+    description: ["Empuja a tu rival fuera de la plataforma."]
+    kit:
+      armor:
+        enabled: false
+      items: []
+  combo:
+    display: "Combo"
+    icon: GOLDEN_APPLE
+    no-hit-delay: true
+    max-seconds: 300
+    description: ["Sin retraso de golpe: encadena combos.", "Muchas manzanas doradas."]
+    kit:
+      armor:
+        tiers: { DIAMOND: 70, IRON: 30 }
+        protection: { min: 0, max: 1 }
+      items:
+        - { material: DIAMOND_SWORD }
+        - { material: GOLDEN_APPLE, amount: 32 }
+  knockback:
+    display: "Knockback Practice"
+    icon: STICK
+    no-damage: true
+    hunger: false
+    void-offset: 4
+    max-seconds: 180
+    ranked: false
+    description: ["Palo con knockback: saca a tu rival de la plataforma."]
+    kit:
+      armor:
+        enabled: false
+      items:
+        - { material: STICK, enchants: { KNOCKBACK: 2 } }
+
+  # ---------------- Modalidades de técnica (entrenamiento contra bots) ----------------
+  spam:
+    display: "Spam"
+    icon: IRON_SWORD
+    technique: spam
+    max-seconds: 60
+    hunger: false
+    description: ["Practica clicks rápidos (spam-click).", "Mide tu CPS medio y máximo."]
+    kit:
+      armor:
+        tiers: { IRON: 100 }
+      items:
+        - { material: DIAMOND_SWORD }
+  semispam:
+    display: "Semi Spam"
+    icon: STONE_SWORD
+    technique: semispam
+    max-seconds: 60
+    hunger: false
+    description: ["Clicks rápidos pero controlados.", "Equilibra CPS y precisión."]
+    kit:
+      armor:
+        tiers: { IRON: 100 }
+      items:
+        - { material: DIAMOND_SWORD }
+  trigger:
+    display: "Trigger"
+    icon: DIAMOND_SWORD
+    technique: trigger
+    max-seconds: 60
+    hunger: false
+    description: ["Un click por golpe, con cooldown completo.", "Mide tus golpes perfectos."]
+    kit:
+      armor:
+        tiers: { IRON: 100 }
+      items:
+        - { material: DIAMOND_SWORD }
+  semitrigger:
+    display: "Semi Trigger"
+    icon: GOLDEN_SWORD
+    technique: semitrigger
+    max-seconds: 60
+    hunger: false
+    description: ["Mezcla de trigger y spam.", "Mide golpes perfectos y CPS."]
+    kit:
+      armor:
+        tiers: { IRON: 100 }
+      items:
+        - { material: DIAMOND_SWORD }
+  strafing:
+    display: "Strafing"
+    icon: LEATHER_BOOTS
+    technique: strafing
+    max-seconds: 120
+    hunger: false
+    description: ["Muévete lateralmente alrededor del rival.", "Mide tu tiempo de strafe."]
+    kit:
+      armor:
+        tiers: { IRON: 100 }
+      items:
+        - { material: DIAMOND_SWORD }
+  wtap:
+    display: "W-Tap"
+    icon: FEATHER
+    technique: wtap
+    max-seconds: 120
+    hunger: false
+    description: ["Suelta y repite el sprint entre golpes.", "Cuenta tus W-Taps."]
+    kit:
+      armor:
+        tiers: { IRON: 100 }
+      items:
+        - { material: DIAMOND_SWORD }
+  stap:
+    display: "S-Tap"
+    icon: IRON_BOOTS
+    technique: stap
+    max-seconds: 120
+    hunger: false
+    description: ["Retrocede brevemente entre golpes.", "Cuenta tus S-Taps."]
+    kit:
+      armor:
+        tiers: { IRON: 100 }
+      items:
+        - { material: DIAMOND_SWORD }
+  sprintreset:
+    display: "Sprint Reset"
+    icon: SUGAR
+    technique: sprintreset
+    max-seconds: 120
+    hunger: false
+    description: ["Reinicia el sprint antes de cada golpe.", "Cuenta tus resets."]
+    kit:
+      armor:
+        tiers: { IRON: 100 }
+      items:
+        - { material: DIAMOND_SWORD }
+  combopractice:
+    display: "Combo Practice"
+    icon: BLAZE_ROD
+    technique: combo
+    max-seconds: 90
+    hunger: false
+    bot-passive: true
+    description: ["Un bot que no responde: encadena combos.", "Mide tu mejor combo."]
+    kit:
+      armor:
+        tiers: { IRON: 100 }
+      items:
+        - { material: DIAMOND_SWORD }
+  aim:
+    display: "Aim Training"
+    icon: SPECTRAL_ARROW
+    technique: aim
+    max-seconds: 60
+    hunger: false
+    description: ["Golpea los objetivos que aparecen.", "Mide aciertos y precisión."]
+    kit:
+      armor:
+        tiers: { IRON: 100 }
+      items:
+        - { material: DIAMOND_SWORD }
+  tracking:
+    display: "Tracking"
+    icon: ENDER_EYE
+    technique: tracking
+    max-seconds: 60
+    hunger: false
+    bot-passive: true
+    description: ["Sigue con la mira a un bot errático.", "Mide tu precisión de seguimiento."]
+    kit:
+      armor:
+        tiers: { IRON: 100 }
+      items:
+        - { material: DIAMOND_SWORD }
+
+  arco:
+    display: "Práctica de arco"
+    icon: BOW
+    technique: bow
+    max-seconds: 90
+    hunger: false
+    description: ["Dispara al punto rojo de los objetivos", "flotantes. 5 niveles de dificultad."]
+    kit:
+      items:
+        - { material: BOW, enchants: { INFINITY: 1 } }
+        - { material: ARROW, amount: 1 }
+
+  punteria:
+    display: "Puntería"
+    icon: LIME_CONCRETE
+    technique: punteria
+    max-seconds: 60
+    hunger: false
+    description: ["Quédate en tu lugar y elimina los bloques", "verdes en movimiento con doble click."]
